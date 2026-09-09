@@ -5,7 +5,7 @@ import { Avatar } from "@/components/ui/avatar";
 import { CircleAnalyticsCharts } from "@/features/analytics/circle-analytics-charts";
 import { TimeframeSelector } from "@/features/analytics/timeframe-selector";
 import { CircleSelector } from "@/features/groups/circle-selector";
-import { LeaveGroupForm, OwnerGroupControls } from "@/features/groups/group-forms";
+import { CreateGroupForm, LeaveGroupForm, OwnerGroupControls } from "@/features/groups/group-forms";
 import { parseGroup, parseGroups } from "@/lib/groups";
 import { parseAnalyticsData, parseAnalyticsRange } from "@/lib/analytics";
 import { formatDuration } from "@/lib/sessions/format";
@@ -50,7 +50,7 @@ export default async function CircleDetailPage({ params, searchParams }: {
     {!analyticsUnavailable && analytics && <section className="pt-1"><CircleAnalyticsCharts data={analytics} /></section>}
     <section className="grid gap-10 border-t border-line pt-8 lg:grid-cols-[1.2fr_0.8fr]">
       <div><h2 className="text-xl font-semibold text-ink">Members</h2><ul className="mt-4 border-t border-line">{circle.members.map((member) => <li className="flex items-center justify-between gap-4 border-b border-line py-3" key={member.username}><span className="flex min-w-0 items-center gap-3"><Avatar avatarPath={member.avatarPath} displayName={member.displayName} size="sm"/><span className="min-w-0"><strong className="block truncate text-sm text-ink">{member.displayName}</strong><span className="block truncate text-xs text-muted">@{member.username}</span></span></span><span className="text-xs font-semibold text-muted">{member.role === "owner" ? "Owner" : "Member"}</span></li>)}</ul></div>
-      <aside className="lg:border-l lg:border-line lg:pl-8"><h2 className="text-xl font-semibold text-ink">{circle.role === "owner" ? "Circle controls" : "Membership"}</h2><div className="mt-5">{circle.role === "owner" ? <OwnerGroupControls groupId={id} inviteUrl={inviteUrl} members={circle.members} name={circle.name} /> : <LeaveGroupForm groupId={id} />}</div></aside>
+      <aside className="lg:border-l lg:border-line lg:pl-8"><h2 className="text-xl font-semibold text-ink">{circle.role === "owner" ? "Circle controls" : "Membership"}</h2><div className="mt-5">{circle.role === "owner" ? <OwnerGroupControls groupId={id} inviteUrl={inviteUrl} members={circle.members} name={circle.name} /> : <LeaveGroupForm groupId={id} />}</div><section className="mt-8 border-t border-line pt-7" id="create-circle"><h2 className="text-lg font-semibold text-ink">Create another Circle</h2><p className="mt-1 text-sm leading-6 text-muted">Your current Circles and memberships will stay unchanged.</p><div className="mt-4"><CreateGroupForm /></div></section></aside>
     </section>
   </div>;
 }
