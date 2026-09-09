@@ -84,7 +84,7 @@ Completed sessions may reference one object in the private `reflection-photos` b
 
 The Activity sharing flag governs both notes and the reflection photo. Other users receive neither path unless sharing is enabled. Images are served through an authenticated application route backed by `get_visible_reflection_photo`, which re-checks current ownership/sharing on every request; this avoids the revocation delay of expiring signed URLs when sharing is turned off. Raw session rows remain owner-only.
 
-`session_loves` uses `(session_id, user_id)` as its primary key, so duplicate loves are impossible across every Circle view. Direct table privileges are revoked. `toggle_session_love` derives the user from `auth.uid()`, rejects self-loves and unavailable sessions, and creates one persistent notification for a successful first love. Loves stay attached to the session when destinations change. The app checks unread counts in the background and when it becomes visible; opening Notifications marks the recipient’s unread rows read.
+`session_loves` uses `(session_id, user_id)` as its primary key, so duplicate loves are impossible across every Circle view. Direct table privileges are revoked. `toggle_session_love` derives the user from `auth.uid()`, rejects self-loves and unavailable sessions, and creates one persistent notification for a successful first love. Loves stay attached to the session when destinations change. Feed counts and liker details are viewer-relative: a liker is exposed only when their current membership intersects the current viewer's membership within the session's current Circle destinations, and each liker counts once even across several shared Circles. Personal sessions with no Circle destination expose no social love data. The app checks unread counts in the background and when it becomes visible; opening Notifications marks the recipient’s unread rows read.
 
 ## Timezones
 
@@ -116,7 +116,7 @@ Session contribution is clipped to the selected interval and distributed across 
 
 ## Private groups and invitations
 
-`create_study_group` derives ownership from `auth.uid()`; the existing trigger atomically creates the owner membership. A normalized owner/name unique index prevents duplicate double-submit creation. `get_my_study_groups` returns only groups the caller belongs to with role and member count.
+`create_study_group` derives ownership from `auth.uid()`; every call inserts an independent Circle and the existing trigger atomically creates its owner membership. `groups.owner_id` is deliberately non-unique, so one user can own any number of Circles while remaining a member of all of them. A normalized owner/name unique index only prevents duplicate double-submit creation with the same name. `get_my_study_groups` returns every group the caller belongs to with role and member count.
 
 Invite tokens use 24 cryptographically random bytes encoded as 48 lowercase hexadecimal characters. `preview_group_invite` and `join_study_group` accept only that exact format and look up the token server-side. Joining is idempotent through the membership primary key. Only owners receive the token; regenerating it replaces the stored value immediately, invalidating the old link without changing membership.
 
