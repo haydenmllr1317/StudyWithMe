@@ -49,7 +49,7 @@ export function ActivityFeed({ circles, data, scope }: { circles: GroupSummary[]
         <article className="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-4 sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:gap-5">
           <Avatar className={item.isCurrentUser ? "bg-coral-soft text-coral-dark" : ""} displayName={item.displayName} />
           <div className="min-w-0">
-            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1"><h2 className="font-semibold text-ink">{item.displayName}{item.isCurrentUser ? " · You" : ""}</h2><span className="text-xs text-muted">@{item.username}</span></div>
+            <h2 className="font-semibold text-ink">{item.displayName}</h2>
             <p className="mt-2 text-base text-ink">Studied <strong>{item.goalName === "Study session" ? "Legacy session" : item.goalName}</strong></p>
             <p className="mt-1 text-xs text-muted">{date.format(new Date(item.completedAt))}{item.rating ? ` · Session Rating: ${item.rating}/5` : ""}</p>
             <p className="mt-1 flex flex-wrap gap-x-1 text-xs text-muted">{visibleCircles.length ? visibleCircles.map((circle,index)=><span key={circle.id}>{index>0&&<span aria-hidden="true">· </span>}<Link className="font-medium underline decoration-line underline-offset-2 hover:text-ink" href={`/groups/${circle.id}`}>{circle.name}</Link></span>) : "Only Me"}</p>

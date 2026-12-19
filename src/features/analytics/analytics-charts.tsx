@@ -1,6 +1,5 @@
 import { formatDuration } from "@/lib/sessions/format";
 import type { AnalyticsData } from "@/lib/analytics";
-import { InteractiveDailyChart } from "@/features/analytics/interactive-daily-chart";
 
 function GoalBars({ data, subject }: { data: AnalyticsData; subject: string }) {
   const max = Math.max(1, ...data.goals.map((goal) => goal.seconds));
@@ -13,10 +12,8 @@ function GoalBars({ data, subject }: { data: AnalyticsData; subject: string }) {
   </section>;
 }
 
-function DailyLine({data,subject}:{data:AnalyticsData;subject:string}){return <section aria-labelledby={`${subject}-daily`}><h2 className="text-xl font-semibold text-ink" id={`${subject}-daily`}>Daily study hours</h2>{data.daily.length?<InteractiveDailyChart ariaLabel="Your completed study time by day" series={[{id:"you",name:"You",color:"#466655",points:data.daily}]}/>:<p className="mt-5 text-sm text-muted">No calendar days are available yet.</p>}</section>}
-
 export function AnalyticsCharts({ data, subject }: { data: AnalyticsData; subject: "personal" | "community" }) {
   const leading = data.goals[0];
   const summary = subject === "personal" ? `You studied ${formatDuration(data.totalSeconds)}. ${leading ? `${leading.name} accounted for ${formatDuration(leading.seconds)}.` : "No study time was recorded."}` : `This study population completed ${formatDuration(data.totalSeconds)}. ${leading ? `${leading.name} accounted for ${formatDuration(leading.seconds)}.` : "No study time was recorded."}`;
-  return <div className="space-y-12"><p className="sr-only">{summary}</p><GoalBars data={data} subject={subject}/><DailyLine data={data} subject={subject}/></div>;
+  return <div><p className="sr-only">{summary}</p><GoalBars data={data} subject={subject}/></div>;
 }

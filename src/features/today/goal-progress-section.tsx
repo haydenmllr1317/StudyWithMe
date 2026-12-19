@@ -15,10 +15,7 @@ type GoalProgressSectionProps = {
 
 export function GoalProgressSection({ goals, period, title }: GoalProgressSectionProps) {
   return <section aria-labelledby={`${period}-goal-progress-heading`}>
-    <div className="flex items-end justify-between gap-4">
-      <h2 className="text-xl font-semibold tracking-[-0.025em] text-ink" id={`${period}-goal-progress-heading`}>{title}</h2>
-      <Link className="text-sm font-semibold text-coral underline decoration-coral/30 underline-offset-4 hover:decoration-coral" href="/profile">Manage</Link>
-    </div>
+    <h2 className="text-xl font-semibold tracking-[-0.025em] text-ink" id={`${period}-goal-progress-heading`}>{title}</h2>
     {goals.length ? <div className="mt-5 border-t border-line">
       {goals.map((goal) => {
         const minutes = Math.floor(goal.trackedSeconds / 60);
