@@ -38,19 +38,18 @@ export default async function TodayPage() {
   const part=(type:Intl.DateTimeFormatPartTypes)=>localParts.find(item=>item.type===type)?.value??"";
   const localDate=`${part("year")}-${part("month")}-${part("day")}`; const localTime=`${part("hour")}:${part("minute")}`;
 
-  return <div className="space-y-12 sm:space-y-16">
-    <header className="flex min-w-0 items-end justify-between gap-4 border-b border-line pb-4">
+  return <div className="space-y-8">
+    <header className="flex min-w-0 items-end justify-between gap-4 page-rule border-b border-line pb-4">
       <h1 className="min-w-0 text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-3xl" id="today-heading">{date}</h1>
       <div className="shrink-0 text-right"><p className="measure-label">Completed today</p><p className="mt-1 text-sm font-semibold tabular text-ink">{formatMinutes(Math.floor(completedTodaySeconds / 60))}</p></div>
     </header>
 
     {!activeSession && <GoalProgressSection goals={activeGoals.map((goal) => ({ id: goal.id, name: goal.name, targetMinutes: goal.daily_target_minutes, trackedSeconds: secondsByGoal.get(goal.id) ?? 0 }))} period="daily" title="Today by goal" />}
-    {!activeSession && <GoalProgressSection goals={activeGoals.map((goal) => ({ id: goal.id, name: goal.name, targetMinutes: goal.weekly_target_minutes, trackedSeconds: weeklySecondsByGoal.get(goal.id) ?? 0 }))} period="weekly" title="This Week by goal" />}
-
     <div>
+      {!activeSession && <GoalProgressSection goals={activeGoals.map((goal) => ({ id: goal.id, name: goal.name, targetMinutes: goal.weekly_target_minutes, trackedSeconds: weeklySecondsByGoal.get(goal.id) ?? 0 }))} period="weekly" title="This Week by goal" />}
       <FocusLauncher activeSession={activeSession} circles={parseGroups(groupsResult.data)} goals={activeGoals.map(({ id, name }) => ({ id, name }))} />
       {!activeSession&&activeGoals.length>0&&<ManualSessionForm circles={parseGroups(groupsResult.data)} defaultDate={localDate} defaultTime={localTime} goals={activeGoals.map(({id,name})=>({id,name}))}/>}
-      {coreDataUnavailable && <div className="mt-5 border-y border-line py-4" role="alert"><p className="text-sm font-semibold text-ink">Today’s data may be incomplete.</p><p className="mt-1 text-sm text-muted">Check your connection and refresh before starting or changing a session.</p></div>}
+      {coreDataUnavailable && <div className="mt-5 page-rule border-y border-line py-4" role="alert"><p className="text-sm font-semibold text-ink">Today’s data may be incomplete.</p><p className="mt-1 text-sm text-muted">Check your connection and refresh before starting or changing a session.</p></div>}
     </div>
   </div>;
 }

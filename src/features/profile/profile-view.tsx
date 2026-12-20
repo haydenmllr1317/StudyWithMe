@@ -25,12 +25,12 @@ export function ProfileView({ email, goals, profile, stats }: {
     ? new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric", timeZone: profile.timezone }).format(new Date(profile.created_at))
     : null;
 
-  return <div className="space-y-12">
-    <section className="grid gap-7 border-b border-line pb-10 md:grid-cols-[minmax(0,1fr)_minmax(16rem,0.55fr)]">
-      <div className="flex items-center gap-5">
+  return <div className="space-y-6">
+    <section className="grid gap-6 page-rule border-b border-line pb-6 md:grid-cols-[minmax(0,1fr)_minmax(16rem,0.55fr)]">
+      <div className="flex min-w-0 items-center gap-5">
         <Avatar className="bg-moss-soft text-moss-dark" displayName={displayName ?? "StudyWithMe learner"} size="lg" />
         <div className="min-w-0">
-          <h2 className="truncate text-2xl font-semibold tracking-[-0.03em] text-ink">{displayName ?? "Profile unavailable"}</h2>
+          <h1 className="truncate text-2xl font-semibold tracking-[-0.03em] text-ink">{displayName ?? "Profile unavailable"}</h1>
           {profile ? <>
             <p className="mt-1 truncate text-sm font-medium text-ink">@{profile.username}</p>
             <p className="mt-1 truncate text-xs text-muted">{email} · joined {joined}</p>

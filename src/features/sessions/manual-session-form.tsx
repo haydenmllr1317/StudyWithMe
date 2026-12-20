@@ -37,7 +37,7 @@ export function ManualSessionForm({goals,circles,defaultDate,defaultTime}:{goals
     }
     setState({status:"success",message}); setPending(false); formRef.current?.reset(); setRating(null); setFileName(""); router.refresh();
   }
-  return <details className="mt-6 min-w-0 border-b border-line pb-6">
+  return <details className="mt-6 min-w-0 page-rule border-b border-line pb-6">
     <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between text-sm font-semibold text-ink marker:content-none"><span>Log a past study session</span><span aria-hidden="true" className="text-lg font-normal text-muted">＋</span></summary>
     <form className="mt-5 min-w-0" onSubmit={submit} ref={formRef}>
       <div className="grid min-w-0 gap-5 sm:grid-cols-3">

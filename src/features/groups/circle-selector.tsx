@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { CreateCircleDialog } from "@/features/groups/create-circle-dialog";
 import type { GroupSummary } from "@/lib/groups";
 
 export function CircleSelector({ circles, range, selectedId }: { circles: GroupSummary[]; range?: string; selectedId?: string }) {
@@ -13,6 +14,6 @@ export function CircleSelector({ circles, range, selectedId }: { circles: GroupS
         {circles.map((circle) => <option key={circle.id} value={circle.id}>{circle.name}</option>)}
       </select>
     </label>
-    <a className="min-h-11 self-start py-3 text-sm font-semibold text-coral underline decoration-line underline-offset-4 hover:text-coral-dark sm:self-auto" href="#create-circle">Create another Circle</a>
+    <CreateCircleDialog />
   </div>;
 }
