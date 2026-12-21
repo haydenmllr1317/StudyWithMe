@@ -16,11 +16,11 @@ type GoalProgressSectionProps = {
 export function GoalProgressSection({ goals, period, title }: GoalProgressSectionProps) {
   return <section aria-labelledby={`${period}-goal-progress-heading`}>
     <h2 className="text-xl font-semibold tracking-[-0.025em] text-ink" id={`${period}-goal-progress-heading`}>{title}</h2>
-    {goals.length ? <div className="mt-5 page-rule border-t border-line">
+    {goals.length ? <div className="mt-5 border-t border-line">
       {goals.map((goal) => {
         const minutes = Math.floor(goal.trackedSeconds / 60);
         const progress = goal.targetMinutes ? Math.min(100, Math.round((minutes / goal.targetMinutes) * 100)) : null;
-        return <div className="page-rule border-b border-line py-4" key={goal.id}>
+        return <div className="border-b border-line py-4" key={goal.id}>
           <div className="flex items-center justify-between gap-4">
             <span className="min-w-0 truncate text-sm font-semibold text-ink">{goal.name}</span>
             <span className="shrink-0 text-xs tabular text-muted">{goal.targetMinutes ? `${minutes} / ${goal.targetMinutes} min` : `${minutes} min`}</span>
@@ -30,7 +30,7 @@ export function GoalProgressSection({ goals, period, title }: GoalProgressSectio
           </div>}
         </div>;
       })}
-    </div> : <div className="mt-5 page-rule border-y border-line py-7">
+    </div> : <div className="mt-5 border-y border-line py-7">
       <p className="text-sm text-muted">Create a goal before starting a study session.</p>
       <Link className="mt-3 inline-block text-sm font-semibold text-coral underline decoration-coral/30 underline-offset-4" href="/profile">Create your first goal</Link>
     </div>}

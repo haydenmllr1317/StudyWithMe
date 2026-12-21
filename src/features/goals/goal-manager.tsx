@@ -29,7 +29,7 @@ function GoalForm({ goal, onDone }: { goal?: Goal; onDone: (saved?: Goal) => voi
   const weekly = splitMinutes(goal?.weekly_target_minutes ?? null);
   useEffect(() => { if (state.status === "success") { formRef.current?.reset(); onDone(state.goal); } }, [state, onDone]);
 
-  return <form action={action} className="mt-5 page-rule border-y border-line bg-white/60 px-4 py-5 sm:px-6" ref={formRef}>
+  return <form action={action} className="mt-5 border-y border-line bg-white/60 px-4 py-5 sm:px-6" ref={formRef}>
     {goal && <input name="goalId" type="hidden" value={goal.id} />}
     <div className="grid gap-5 sm:grid-cols-2">
       <label className="text-sm font-semibold text-ink sm:col-span-2">Goal name
@@ -53,7 +53,7 @@ function GoalRow({ goal, onSaved }: { goal: Goal; onSaved: (goal: Goal) => void 
   const [archiveState, archiveAction] = useActionState(goal.is_archived ? restoreGoalAction : archiveGoalAction, initialGoalActionState);
   const [deleteState, deleteAction] = useActionState(deleteGoalAction, initialGoalActionState);
   useEffect(() => { if (archiveState.status === "success" && archiveState.goal) onSaved(archiveState.goal); }, [archiveState, onSaved]);
-  return <div className="page-rule border-b border-line py-5">
+  return <div className="border-b border-line py-5">
     <div className="grid gap-4 sm:grid-cols-[1fr_auto] sm:items-start">
       <div><h3 className="text-base font-semibold tracking-[-0.015em] text-ink">{goal.name}</h3>{goal.description && <p className="mt-1 max-w-2xl text-sm leading-6 text-muted">{goal.description}</p>}<p className="mt-3 text-xs text-muted">Daily {formatMinutes(goal.daily_target_minutes)} · Weekly {formatMinutes(goal.weekly_target_minutes)}</p></div>
       <div className="flex flex-wrap items-center gap-x-4">
@@ -81,7 +81,7 @@ export function GoalManager({ goals }: { goals: Goal[] }) {
   const archived = visibleGoals.filter((goal) => goal.is_archived);
   return <section aria-labelledby="goals-heading">
     <div className="flex items-end justify-between gap-5"><div><h2 className="text-xl font-semibold tracking-[-0.025em] text-ink" id="goals-heading">Study goals</h2><p className="mt-1 text-sm text-muted">Choose what your study time is building toward.</p></div>{active.length > 0 && <button className="min-h-11 shrink-0 rounded-field border border-ink px-4 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-white" onClick={() => setCreating(true)} type="button">New goal</button>}</div>
-    {active.length === 0 && !creating ? <div className="mt-6 page-rule border-y border-line py-9"><p className="max-w-xl text-lg font-semibold text-ink">Begin with one clear line of study.</p><p className="mt-2 max-w-xl text-sm leading-6 text-muted">Create a goal for the exam, course, or skill you want to make time for.</p><Button className="mt-5" onClick={() => setCreating(true)}>Create your first goal</Button></div> : <div className="mt-5 page-rule border-t border-line">{active.map((goal) => <GoalRow goal={goal} key={goal.id} onSaved={saveLocally} />)}</div>}
+    {active.length === 0 && !creating ? <div className="mt-6 border-y border-line py-9"><p className="max-w-xl text-lg font-semibold text-ink">Begin with one clear line of study.</p><p className="mt-2 max-w-xl text-sm leading-6 text-muted">Create a goal for the exam, course, or skill you want to make time for.</p><Button className="mt-5" onClick={() => setCreating(true)}>Create your first goal</Button></div> : <div className="mt-5 border-t border-line">{active.map((goal) => <GoalRow goal={goal} key={goal.id} onSaved={saveLocally} />)}</div>}
     {creating && <GoalForm onDone={(saved) => { if (saved) saveLocally(saved); setCreating(false); }} />}
     {archived.length > 0 && <details className="mt-8 pt-4"><summary className="cursor-pointer text-sm font-semibold text-muted hover:text-ink">Archived goals ({archived.length})</summary><div className="mt-2">{archived.map((goal) => <GoalRow goal={goal} key={goal.id} onSaved={saveLocally} />)}</div></details>}
   </section>;

@@ -31,7 +31,7 @@ export default async function CircleDetailPage({ params, searchParams }: {
   if (detailResult.error?.code === "42501") notFound();
   if (detailResult.error) {
     console.error("Circle detail lookup failed", { code: detailResult.error.code });
-    return <div className="space-y-8"><PageHeading title="Circle unavailable" /><div className="page-rule border-y border-line py-7" role="alert"><p className="text-sm text-muted">Refresh to try again, or return to your Circles.</p><Link className="mt-4 inline-block text-sm font-semibold text-coral underline underline-offset-4" href="/leaderboard">Return to Circle</Link></div></div>;
+    return <div className="space-y-8"><PageHeading title="Circle unavailable" /><div className="border-y border-line py-7" role="alert"><p className="text-sm text-muted">Refresh to try again, or return to your Circles.</p><Link className="mt-4 inline-block text-sm font-semibold text-coral underline underline-offset-4" href="/leaderboard">Return to Circle</Link></div></div>;
   }
   const circle = parseGroup(detailResult.data);
   if (!circle) notFound();
@@ -40,15 +40,16 @@ export default async function CircleDetailPage({ params, searchParams }: {
   const analyticsUnavailable = Boolean(analyticsResult.error || !analytics);
   const inviteUrl = circle.inviteToken ? `${getSiteUrl()}/join/${circle.inviteToken}` : "";
 
-  return <div className="space-y-10">
-    <PageHeading aside={<CircleSelector circles={circles} range={range} selectedId={id} />} title="Leaderboard" />
-    <div className="flex flex-wrap items-baseline justify-between gap-3"><h2 className="text-2xl font-semibold tracking-[-0.03em] text-ink">{circle.name}</h2><p className="text-xs text-muted">{circle.memberCount} {circle.memberCount === 1 ? "learner" : "learners"} · {circle.role === "owner" ? "Owner" : "Member"}</p></div>
-    <section>
+  return <div className="space-y-8">
+    <div className="space-y-4">
+      <CircleSelector circle={circle} circles={circles} range={range} />
       <TimeframeSelector hrefFor={(item) => `/groups/${id}?range=${item}`} range={range}/>
-      <div className="mt-7"><div className="flex flex-wrap items-baseline justify-between gap-3"><h2 className="text-xl font-semibold text-ink">Circle pace</h2><p className="text-xs text-muted">Calendar boundaries follow your {circle.timezone.replaceAll("_", " ")} timezone.</p></div>{analyticsUnavailable || !analytics ? <div className="mt-4 page-rule border-y border-line py-7" role="alert"><p className="font-semibold text-ink">Circle analytics are unavailable.</p><p className="mt-1 text-sm text-muted">Refresh to try again.</p></div> : analytics.leaderboard.length ? <ol className="mt-4 page-rule border-t border-line">{analytics.leaderboard.map((entry) => <li className={`grid grid-cols-[1.75rem_2.75rem_minmax(0,1fr)_auto] items-center gap-2 page-rule border-b border-line px-3 py-4 sm:grid-cols-[2.25rem_2.75rem_minmax(0,1fr)_auto] sm:gap-3 sm:px-4 ${entry.isCurrentUser ? "bg-coral-soft/35" : ""}`} key={entry.username}><span aria-label={entry.rank ? `Rank ${entry.rank}` : "Not ranked"} className="text-sm tabular text-muted"><span className="sr-only">Rank </span>{entry.rank ?? "—"}</span><Avatar avatarPath={entry.avatarPath} displayName={entry.displayName}/><span className="min-w-0"><strong className="block truncate text-sm text-ink">{entry.displayName}{entry.isCurrentUser ? " · You" : ""}</strong><span className="block truncate text-xs text-muted">@{entry.username}</span></span><strong aria-label={`${formatDuration(entry.durationSeconds)} studied`} className="whitespace-nowrap text-sm tabular text-ink">{formatDuration(entry.durationSeconds)}</strong></li>)}</ol> : <div className="mt-4 page-rule border-y border-line py-7"><p className="font-semibold text-ink">No ranked study time in this timeframe.</p><p className="mt-1 text-sm text-muted">A completed Circle session will appear here.</p></div>}</div>
+    </div>
+    <section>
+      <div><div className="flex flex-wrap items-baseline justify-between gap-3"><h2 className="text-xl font-semibold text-ink">Circle pace</h2><p className="text-xs text-muted">Calendar boundaries follow your {circle.timezone.replaceAll("_", " ")} timezone.</p></div>{analyticsUnavailable || !analytics ? <div className="mt-4 border-y border-line py-7" role="alert"><p className="font-semibold text-ink">Circle analytics are unavailable.</p><p className="mt-1 text-sm text-muted">Refresh to try again.</p></div> : analytics.leaderboard.length ? <ol className="mt-4 border-t border-line">{analytics.leaderboard.map((entry) => <li className={`grid grid-cols-[1.75rem_2.75rem_minmax(0,1fr)_auto] items-center gap-2 border-b border-line px-3 py-4 sm:grid-cols-[2.25rem_2.75rem_minmax(0,1fr)_auto] sm:gap-3 sm:px-4 ${entry.isCurrentUser ? "bg-coral-soft/35" : ""}`} key={entry.username}><span aria-label={entry.rank ? `Rank ${entry.rank}` : "Not ranked"} className="text-sm tabular text-muted"><span className="sr-only">Rank </span>{entry.rank ?? "—"}</span><Avatar avatarPath={entry.avatarPath} displayName={entry.displayName}/><span className="min-w-0"><strong className="block truncate text-sm text-ink">{entry.displayName}{entry.isCurrentUser ? " · You" : ""}</strong><span className="block truncate text-xs text-muted">@{entry.username}</span></span><strong aria-label={`${formatDuration(entry.durationSeconds)} studied`} className="whitespace-nowrap text-sm tabular text-ink">{formatDuration(entry.durationSeconds)}</strong></li>)}</ol> : <div className="mt-4 border-y border-line py-7"><p className="font-semibold text-ink">No ranked study time in this timeframe.</p><p className="mt-1 text-sm text-muted">A completed Circle session will appear here.</p></div>}</div>
     </section>
     {!analyticsUnavailable && analytics && <section className="pt-1"><CircleAnalyticsCharts data={analytics} /></section>}
-    <section className="page-rule border-t border-line pt-8">
+    <section className="border-t border-line pt-8">
       <div className="max-w-xl"><h2 className="text-xl font-semibold text-ink">{circle.role === "owner" ? "Circle controls" : "Membership"}</h2><div className="mt-5">{circle.role === "owner" ? <OwnerGroupControls groupId={id} inviteUrl={inviteUrl} members={circle.members} name={circle.name} /> : <LeaveGroupForm groupId={id} />}</div></div>
     </section>
   </div>;

@@ -21,5 +21,5 @@ export default async function ProfilePage() {
   if (statsError) console.error("Profile statistics lookup failed", { code: statsError.code });
   const email = typeof claimsData?.claims?.email === "string" ? claimsData.claims.email : "Email unavailable";
 
-  return <div className="space-y-9">{(profileError || goalsError || statsError) && <div className="page-rule border-y border-line py-5" role="alert"><p className="font-semibold text-ink">Some profile information is unavailable.</p><p className="mt-1 text-sm text-muted">Check your connection and refresh before changing your goals.</p></div>}<ProfileView email={email} goals={goals ?? []} profile={profile} stats={stats} /></div>;
+  return <div className="space-y-9">{(profileError || goalsError || statsError) && <div className="border-y border-line py-5" role="alert"><p className="font-semibold text-ink">Some profile information is unavailable.</p><p className="mt-1 text-sm text-muted">Check your connection and refresh before changing your goals.</p></div>}<ProfileView email={email} goals={goals ?? []} profile={profile} stats={stats} /></div>;
 }

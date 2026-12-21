@@ -26,7 +26,7 @@ export function ProfileView({ email, goals, profile, stats }: {
     : null;
 
   return <div className="space-y-6">
-    <section className="grid gap-6 page-rule border-b border-line pb-6 md:grid-cols-[minmax(0,1fr)_minmax(16rem,0.55fr)]">
+    <section className="grid gap-6 border-b border-line pb-6 md:grid-cols-[minmax(0,1fr)_minmax(16rem,0.55fr)]">
       <div className="flex min-w-0 items-center gap-5">
         <Avatar className="bg-moss-soft text-moss-dark" displayName={displayName ?? "StudyWithMe learner"} size="lg" />
         <div className="min-w-0">

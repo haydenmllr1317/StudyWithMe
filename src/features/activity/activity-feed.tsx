@@ -27,7 +27,7 @@ function emptyState(scope: ActivityScope) {
 export function ActivityFeed({ circles, data, scope }: { circles: GroupSummary[]; data: ActivityFeedData; scope: ActivityScope }) {
   if (!data.items.length) {
     const empty = emptyState(scope);
-    return <div className="page-rule border-y border-line py-9"><h2 className="text-lg font-semibold text-ink">{empty.title}</h2><p className="mt-2 text-sm text-muted">{empty.copy}</p>{empty.action}</div>;
+    return <div className="border-b border-line py-7"><h2 className="text-lg font-semibold text-ink">{empty.title}</h2><p className="mt-2 text-sm text-muted">{empty.copy}</p>{empty.action}</div>;
   }
 
   const date = new Intl.DateTimeFormat("en-US", {
@@ -45,7 +45,7 @@ export function ActivityFeed({ circles, data, scope }: { circles: GroupSummary[]
     <ol>
       {data.items.map((item) => {
         const visibleCircles=filterActivityCirclesForViewer(item.circles,circles);
-        return <li className="scroll-mt-24 page-rule border-b border-line py-6 sm:py-7" id={`session-${item.id}`} key={item.id}>
+        return <li className="scroll-mt-24 border-b border-line py-6 sm:py-7" id={`session-${item.id}`} key={item.id}>
         <article className="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-4 sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:gap-5">
           <Avatar className={item.isCurrentUser ? "bg-coral-soft text-coral-dark" : ""} displayName={item.displayName} />
           <div className="min-w-0">

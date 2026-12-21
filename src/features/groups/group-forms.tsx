@@ -88,7 +88,7 @@ export function OwnerGroupControls({ groupId, name, inviteUrl, members }: {
       <Button className="mt-3" disabled={removing} type="submit">{removing ? "Removing…" : "Remove member"}</Button>
       <Status state={remove} />
     </form>}
-    <div className="page-rule border-t border-line pt-5">{confirm ? <form action={deleteAction}>
+    <div className="border-t border-line pt-5">{confirm ? <form action={deleteAction}>
       <input name="groupId" type="hidden" value={groupId} />
       <p className="text-sm text-coral-dark">Delete this Circle and all memberships? Study sessions and goals will remain untouched.</p>
       <div className="mt-3 flex gap-4"><Button disabled={deleting} type="submit">{deleting ? "Deleting…" : "Delete Circle"}</Button><button className="min-h-11" disabled={deleting} onClick={() => setConfirm(false)} type="button">Cancel</button></div>
